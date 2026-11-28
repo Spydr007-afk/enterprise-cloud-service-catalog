@@ -39,7 +39,12 @@
     .api-result { display: none; margin-top: 22px; padding: 18px; overflow: auto; color: #d9e7ff; background: #0d1c37; border-radius: 12px; box-shadow: inset 0 0 0 1px #ffffff18; }
     .api-result.visible { display: block; }
     .api-result p { margin: 0 0 10px; color: #9fbeff; font-size: .86rem; font-weight: 750; }
-    .api-result pre { margin: 0; font-family: "SFMono-Regular", Consolas, monospace; font-size: .85rem; line-height: 1.55; white-space: pre-wrap; }
+    .api-result-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .api-item { padding: 14px; border: 1px solid #ffffff22; border-radius: 9px; background: #ffffff0d; }
+    .api-item strong { display: block; color: white; font-size: .98rem; }
+    .api-item span { display: block; margin-top: 5px; color: #bcd0f8; font-size: .83rem; line-height: 1.45; }
+    .api-status { display: flex; flex-wrap: wrap; gap: 10px; }
+    .api-status span { padding: 10px 13px; border-radius: 8px; background: #ffffff12; color: #ffffff; font-size: .9rem; }
     footer { padding: 40px 0; color: var(--muted); font-size: .9rem; text-align: center; }
     @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } main { padding-top: 28px; } }
     @media (max-width: 440px) { .nav { align-items: flex-start; flex-direction: column; } .grid { grid-template-columns: 1fr; } }
@@ -68,7 +73,7 @@
       </nav>
       <section id="api-response" class="api-result" aria-live="polite" aria-label="API response">
         <p id="api-response-title">API response</p>
-        <pre id="api-response-content"></pre>
+        <div id="api-response-content" class="api-result-content"></div>
       </section>
     </section>
 
@@ -99,25 +104,54 @@
       '/api/status': { status: 'Operational', developer: 'Alby Anil', environment: 'Cloud PaaS' }
     };
 
+    function displayResponse(endpoint, data, isPreview = false) {
+      resultTitle.textContent = isPreview ? `${endpoint} preview` : `${endpoint} response`;
+      resultContent.className = 'api-result-content';
+      resultContent.replaceChildren();
+
+      if (Array.isArray(data)) {
+        data.forEach((service) => {
+          const item = document.createElement('article');
+          item.className = 'api-item';
+          const name = document.createElement('strong');
+          name.textContent = service.serviceName;
+          const details = document.createElement('span');
+          details.textContent = `${service.category} · ${service.pricingModel}`;
+          item.append(name, details);
+          resultContent.append(item);
+        });
+      } else {
+        resultContent.className = 'api-result-content api-status';
+        Object.entries(data).forEach(([label, value]) => {
+          const detail = document.createElement('span');
+          detail.textContent = `${label[0].toUpperCase() + label.slice(1)}: ${value}`;
+          resultContent.append(detail);
+        });
+      }
+
+      if (isPreview) {
+        const note = document.createElement('span');
+        note.textContent = 'Preview mode: open this project with npm start to call the local Express API.';
+        resultContent.append(note);
+      }
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
     document.querySelectorAll('.api-button').forEach((button) => {
       button.addEventListener('click', async (event) => {
         event.preventDefault();
         const endpoint = button.dataset.endpoint;
         resultPanel.classList.add('visible');
         resultTitle.textContent = `Loading ${endpoint}…`;
-        resultContent.textContent = '';
+        resultContent.replaceChildren();
 
         try {
           const response = await fetch(endpoint);
           if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
           const data = await response.json();
-          resultTitle.textContent = `${endpoint} response`;
-          resultContent.textContent = JSON.stringify(data, null, 2);
-          resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          displayResponse(endpoint, data);
         } catch (error) {
-          resultTitle.textContent = `${endpoint} preview`;
-          resultContent.textContent = `${JSON.stringify(previewResponses[endpoint], null, 2)}\n\nPreview mode: start the app with npm start and open http://localhost:8080 to receive this data from the live Express API.`;
-          resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          displayResponse(endpoint, previewResponses[endpoint], true);
         }
       });
     });
