@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enterprise Cloud Service Catalog - a simple cloud platform assignment project.">
+  <title>Enterprise Cloud Service Catalog</title>
+  <style>
+    :root { --ink: #12213c; --muted: #5d6b82; --brand: #2367ef; --surface: #fff; --line: #dfe6f1; --soft: #f4f7fc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--soft); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { background: #0f1f3d; color: white; padding: 18px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .01em; }
+    .badge { border: 1px solid #6189da; color: #dce8ff; padding: 7px 11px; border-radius: 99px; font-size: .8rem; }
+    main { padding: 58px 0; }
+    .hero { background: linear-gradient(120deg, #102449 0%, #173d82 62%, #2164dd 100%); color: white; border-radius: 22px; padding: clamp(32px, 7vw, 72px); box-shadow: 0 20px 40px #1429592a; }
+    .eyebrow { margin: 0 0 14px; color: #a9c7ff; text-transform: uppercase; letter-spacing: .13em; font-size: .76rem; font-weight: 800; }
+    h1 { margin: 0; max-width: 760px; font-size: clamp(2.25rem, 6vw, 4.4rem); line-height: 1.03; letter-spacing: -.045em; }
+    .intro { max-width: 660px; margin: 22px 0 0; color: #e0ebff; font-size: 1.1rem; line-height: 1.65; }
+    .student { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0; }
+    .student span { background: #ffffff18; border: 1px solid #ffffff36; padding: 10px 14px; border-radius: 9px; font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 9px; text-decoration: none; font-weight: 800; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { color: #173b7b; background: white; }
+    .secondary { color: white; border: 1px solid #ffffff60; background: #ffffff12; }
+    .section { padding: 52px 0 8px; }
+    h2 { margin: 0; font-size: 1.7rem; letter-spacing: -.025em; }
+    .section p { color: var(--muted); line-height: 1.65; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .card { position: relative; min-height: 154px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: 0 8px 22px #182d5910; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .card:hover, .card:focus-within { transform: translateY(-5px); border-color: #94b5fa; box-shadow: 0 15px 30px #182d5920; }
+    .card strong { display: block; margin-bottom: 7px; font-size: 1.05rem; }
+    .card span { color: var(--muted); font-size: .92rem; }
+    .card-details { position: absolute; inset: auto 0 0; margin: 0; padding: 13px 20px; color: #eaf1ff; background: #163d81; font-size: .83rem; line-height: 1.45; transform: translateY(100%); transition: transform .22s ease; }
+    .card:hover .card-details, .card:focus-within .card-details { transform: translateY(0); }
+    .api-result { display: none; margin-top: 22px; padding: 18px; overflow: auto; color: #d9e7ff; background: #0d1c37; border-radius: 12px; box-shadow: inset 0 0 0 1px #ffffff18; }
+    .api-result.visible { display: block; }
+    .api-result p { margin: 0 0 10px; color: #9fbeff; font-size: .86rem; font-weight: 750; }
+    .api-result pre { margin: 0; font-family: "SFMono-Regular", Consolas, monospace; font-size: .85rem; line-height: 1.55; white-space: pre-wrap; }
+    footer { padding: 40px 0; color: var(--muted); font-size: .9rem; text-align: center; }
+    @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } main { padding-top: 28px; } }
+    @media (max-width: 440px) { .nav { align-items: flex-start; flex-direction: column; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">CloudCatalog <span style="color:#77a5ff">/</span> Enterprise</div>
+      <div class="badge">PaaS-ready application</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="catalog-title">
+      <p class="eyebrow">Cloud platform directory</p>
+      <h1 id="catalog-title">Enterprise Cloud Service Catalog</h1>
+      <p class="intro">A concise catalogue of reliable cloud services, built with Node.js and Express for a modern PaaS deployment workflow.</p>
+      <div class="student" aria-label="Student information">
+        <span>Name: <strong>Alby Anil</strong></span>
+        <span>Roll No.: <strong>2648005</strong></span>
+      </div>
+      <nav class="actions" aria-label="API navigation">
+        <a class="button primary api-button" href="/api/services" data-endpoint="/api/services">View Cloud Services →</a>
+        <a class="button secondary api-button" href="/api/status" data-endpoint="/api/status">Check System Status →</a>
+      </nav>
+      <section id="api-response" class="api-result" aria-live="polite" aria-label="API response">
+        <p id="api-response-title">API response</p>
+        <pre id="api-response-content"></pre>
+      </section>
+    </section>
+
+    <section class="section" aria-labelledby="highlights-title">
+      <h2 id="highlights-title">Catalogue highlights</h2>
+      <p>Explore representative infrastructure and platform services through the two API routes above.</p>
+      <div class="grid">
+        <article class="card" tabindex="0"><strong>Amazon EC2</strong><span>Elastic compute · IaaS</span><p class="card-details">Virtual servers with scalable CPU, memory, and operating-system control.</p></article>
+        <article class="card" tabindex="0"><strong>AWS Lambda</strong><span>Serverless functions · PaaS</span><p class="card-details">Runs code on demand and automatically scales without managing servers.</p></article>
+        <article class="card" tabindex="0"><strong>Amazon S3</strong><span>Object storage · IaaS</span><p class="card-details">Durable, highly scalable storage for files, backups, and application assets.</p></article>
+        <article class="card" tabindex="0"><strong>Google Cloud Run</strong><span>Managed containers · PaaS</span><p class="card-details">Deploy containerized web services with automatic scaling and HTTPS.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>Enterprise Cloud Service Catalog · Node.js + Express.js</footer>
+  <script>
+    const resultPanel = document.getElementById('api-response');
+    const resultTitle = document.getElementById('api-response-title');
+    const resultContent = document.getElementById('api-response-content');
+    const previewResponses = {
+      '/api/services': [
+        { serviceId: 'aws-ec2', serviceName: 'Amazon EC2', category: 'IaaS', pricingModel: 'Pay as you go' },
+        { serviceId: 'aws-lambda', serviceName: 'AWS Lambda', category: 'PaaS', pricingModel: 'Pay per request and duration' },
+        { serviceId: 'aws-s3', serviceName: 'Amazon S3', category: 'IaaS', pricingModel: 'Pay for storage and requests' },
+        { serviceId: 'gcp-cloud-run', serviceName: 'Google Cloud Run', category: 'PaaS', pricingModel: 'Pay per use' }
+      ],
+      '/api/status': { status: 'Operational', developer: 'Alby Anil', environment: 'Cloud PaaS' }
+    };
+
+    document.querySelectorAll('.api-button').forEach((button) => {
+      button.addEventListener('click', async (event) => {
+        event.preventDefault();
+        const endpoint = button.dataset.endpoint;
+        resultPanel.classList.add('visible');
+        resultTitle.textContent = `Loading ${endpoint}…`;
+        resultContent.textContent = '';
+
+        try {
+          const response = await fetch(endpoint);
+          if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+          const data = await response.json();
+          resultTitle.textContent = `${endpoint} response`;
+          resultContent.textContent = JSON.stringify(data, null, 2);
+          resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (error) {
+          resultTitle.textContent = `${endpoint} preview`;
+          resultContent.textContent = `${JSON.stringify(previewResponses[endpoint], null, 2)}\n\nPreview mode: start the app with npm start and open http://localhost:8080 to receive this data from the live Express API.`;
+          resultPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
